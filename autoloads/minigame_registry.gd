@@ -9,6 +9,13 @@ extends Node
 
 var minigames: Array[Dictionary] = [
 	{
+		"id": "silver_sword",
+		"name": "Silver Sword",
+		"scene": "res://scenes/minigames/Silver Sword/SilverSword.tscn",
+		"icon": "res://scenes/minigames/Silver Sword/silver_sword_icon.svg",
+		"tier": 1,
+	},
+	{
 		"id": "demo",
 		"name": "Demo / Prueba",
 		"scene": "res://scenes/minigames/demo_minigame/demo_minigame.tscn",

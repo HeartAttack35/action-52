@@ -21,6 +21,13 @@ MinigameRegistry="*uid://cmfq8v7cfw38e"
 GameManager="*uid://jp0o5b6yjos5"
 SceneManager="*uid://dkpfahiua7hqs"
 
+[input]
+
+shoot={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":32)]
+}
+
 [display]
 
 window/stretch/mode="canvas_items"

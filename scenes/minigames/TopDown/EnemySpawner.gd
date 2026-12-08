@@ -1,6 +1,8 @@
 class_name EnemySpawner
 extends Node
 
+signal enemy_spawned(enemy: Node)
+
 @export var enemy_scene: PackedScene
 @export var spawn_interval: float = 2.0
 @export var player_path: NodePath = NodePath("")
@@ -31,3 +33,4 @@ func _on_timer_timeout() -> void:
 	enemy.player_ref = player_path
 	enemy.global_position = spawn_point.global_position
 	get_parent().add_child(enemy)
+	enemy_spawned.emit(enemy)

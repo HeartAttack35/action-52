@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/minigame_base/TopDownProjectile.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://scenes/minigames/Silver Sword/sword.svg" id="2_sword"]
+
+[node name="SilverSwordProjectile" instance=ExtResource("1_base")]
+collision_layer = 1
+collision_mask = 2
+speed = 420.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("2_sword")

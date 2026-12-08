@@ -13,6 +13,7 @@ extends Area2D
 # ── Lifecycle ─────────────────────────────────────────────────────────────────
 func _ready() -> void:
 	add_to_group("projectiles")
+	rotation = direction.angle()
 
 func _physics_process(delta: float) -> void:
 	position += direction.normalized() * speed * delta
