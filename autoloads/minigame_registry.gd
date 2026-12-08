@@ -34,6 +34,13 @@ var minigames: Array[Dictionary] = [
 		"tier": 1,
 	},
 	{
+		"id": "dam_busters",
+		"name": "Dam Busters",
+		"scene": "res://scenes/minigames/Dam Busters/dam_busters.tscn",
+		"icon": "res://scenes/minigames/Dam Busters/dam_busters_icon.svg",
+		"tier": 1,
+	},
+	{
 		"id": "dedant",
 		"name": "Dedant",
 		"scene": "res://scenes/minigames/Dedant/dedant.tscn",

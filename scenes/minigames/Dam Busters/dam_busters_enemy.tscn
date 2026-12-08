@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scenes/minigames/Dam Busters/dam_busters_enemy.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://scenes/minigames/Dam Busters/bear.svg" id="2_bear"]
+[ext_resource type="PackedScene" path="res://scenes/minigames/Dam Busters/strawberry_projectile.tscn" id="3_projectile"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 10.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hurt"]
+radius = 13.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_contact"]
+radius = 19.0
+
+[node name="DamBustersEnemy" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("1_script")
+projectile_scene = ExtResource("3_projectile")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_bear")
+scale = Vector2(0.9, 0.9)
+modulate = Color(0.9, 0.72, 0.72, 1)
+
+[node name="HurtArea" type="Area2D" parent="." groups=["enemies"]]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtArea"]
+shape = SubResource("CircleShape2D_hurt")
+
+[node name="ContactArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactArea"]
+shape = SubResource("CircleShape2D_contact")
+
+[node name="AttackTimer" type="Timer" parent="."]
+wait_time = 1.7
+autostart = true
+
+[connection signal="body_entered" from="ContactArea" to="." method="_on_contact_area_body_entered"]

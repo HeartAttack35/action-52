@@ -25,6 +25,7 @@ var facing_direction: Vector2:
 		return last_facing_direction
 	set(value):
 		last_facing_direction = value
+var _shoot_buffered: bool = false
 
 # ── Movement ──────────────────────────────────────────────────────────────────
 
@@ -49,6 +50,10 @@ func _handle_movement() -> void:
 	var input := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	_apply_input_vector(input)
 
+func _input(event: InputEvent) -> void:
+	if InputMap.has_action("shoot") and event.is_action_pressed("shoot") and not event.is_echo():
+		_shoot_buffered = true
+
 ## Clamps global_position to the visible viewport. Requirements 1.9.
 func _clamp_to_viewport() -> void:
 	var vp := get_viewport_rect().size
@@ -61,8 +66,9 @@ func _clamp_to_viewport() -> void:
 
 ## Emits shoot_requested when the "shoot" action is pressed. Requirements 3.1–3.3.
 func _handle_shoot() -> void:
-	if not Input.is_action_just_pressed("shoot"):
+	if not _shoot_buffered and not Input.is_action_just_pressed("shoot"):
 		return
+	_shoot_buffered = false
 	var pos := _attack_origin.global_position if _attack_origin else global_position
 	shoot_requested.emit(pos, last_facing_direction.normalized())
 

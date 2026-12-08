@@ -33,7 +33,6 @@ func _process(_delta: float) -> void:
 func _shoot() -> void:
 	# La dirección del disparo combina: siempre hacia la derecha (+X)
 	# más la componente vertical activa en ese instante.
-	var vert: float = Input.get_axis("ui_up", "ui_down")  # -1, 0 o +1
+	var vert: float = Input.get_axis("ui_up", "ui_down") # -1, 0 o +1
 	var dir: Vector2 = Vector2(1.0, vert).normalized()
 	shoot_requested.emit($ShootPoint.global_position, dir)
-

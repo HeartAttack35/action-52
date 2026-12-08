@@ -27,7 +27,7 @@ func _on_shoot_requested(pos: Vector2, dir: Vector2) -> void:
 	var proj: Node = projectile_scene.instantiate()
 	proj.direction = dir
 	proj.global_position = pos
-	get_tree().current_scene.add_child(proj)
+	add_child(proj)
 
 ## Ends the minigame with "lose" when all lives are gone. Requirement 8.5.
 func _on_lives_changed(new_lives: int) -> void:

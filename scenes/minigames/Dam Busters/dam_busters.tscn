@@ -1,0 +1,48 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/minigames/TopDown/TopDownMinigame.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scenes/minigames/Dam Busters/dam_busters.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://scenes/minigames/Dam Busters/bear.svg" id="3_bear"]
+[ext_resource type="PackedScene" path="res://scenes/minigames/Dam Busters/strawberry_projectile.tscn" id="4_projectile"]
+[ext_resource type="PackedScene" path="res://scenes/minigames/Dam Busters/dam_busters_enemy.tscn" id="5_enemy"]
+
+[node name="DamBusters" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+projectile_scene = ExtResource("4_projectile")
+
+[node name="TopDownPlayerBase" parent="." index="0" groups=["players"]]
+collision_layer = 1
+collision_mask = 1
+speed = 190.0
+rotate_sprite_to_direction = false
+viewport_padding = 16.0
+
+[node name="Sprite2D" parent="TopDownPlayerBase" index="1"]
+texture = ExtResource("3_bear")
+scale = Vector2(1.2, 1.2)
+
+[node name="EnemySpawner" parent="." index="1"]
+enemy_scene = ExtResource("5_enemy")
+player_path = NodePath("../TopDownPlayerBase")
+spawn_interval = 2.2
+
+[node name="ScoreLabel" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 18.0
+offset_right = 220.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "Puntos: 0"
+
+[node name="LivesLabel" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 50.0
+offset_right = 220.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "Vidas: 3"
+
+[node name="DamageTimer" type="Timer" parent="."]
+one_shot = true

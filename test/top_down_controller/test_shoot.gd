@@ -158,6 +158,24 @@ func test_shoot_not_emitted_without_press() -> void:
 	ctrl.queue_free()
 
 
+func test_shoot_action_event_is_buffered_until_physics_handling() -> void:
+	var ctrl := _make_controller()
+	add_child(ctrl)
+	await get_tree().process_frame
+	var captured: Array[Vector2] = []
+	ctrl.shoot_requested.connect(func(_pos: Vector2, dir: Vector2) -> void: captured.append(dir))
+	var event := InputEventAction.new()
+	event.action = "shoot"
+	event.pressed = true
+
+	ctrl._input(event)
+	ctrl._handle_shoot()
+
+	assert_int(captured.size()).is_equal(1)
+	assert_vector(captured[0]).is_equal(Vector2.RIGHT)
+	ctrl.queue_free()
+
+
 func test_shoot_emits_once_per_press() -> void:
 	## Property 8 (emission count): a single press emits exactly once
 	var ctrl := _make_controller()
